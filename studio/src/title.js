@@ -2,7 +2,8 @@
 import * as THREE from 'three'
 import { landGrid } from './maps.js'
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x) }, at = (lat, lon, r) => { const a = lat * Math.PI / 180, o = lon * Math.PI / 180; return new THREE.Vector3(r * Math.cos(a) * Math.sin(o), r * Math.sin(a), r * Math.cos(a) * Math.cos(o)) }
-export const TITLE = 8.6
+// the theme's last big hit is 7 seconds in, and that's when the logo lands
+export const TITLE = 10.1, beat = t => t < 7 ? t * .7 : t - 2.1
 export function buildTitle(env) {
   const S = new THREE.Scene(); S.background = new THREE.Color(.001, .003, .013); S.environment = env; S.environmentIntensity = .55
   const G = new THREE.Group(), spin = new THREE.Group(); G.add(spin); S.add(G); G.rotation.set(.12, 0, -.12)
@@ -15,5 +16,5 @@ export function buildTitle(env) {
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); bg.setIndex(idx); bg.computeVertexNormals(); const band = new THREE.Mesh(bg, new THREE.MeshPhysicalMaterial({ color: new THREE.Color(.75, .01, .012), roughness: .28, clearcoat: 1, side: 2, emissive: new THREE.Color(.22, .002, .003) })); band.rotation.set(.30, 0, .24); band.position.y = -.62; G.add(band)
   const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }, st = new Float32Array(900 * 3); for (let i = 0; i < 900; i++) { const v = new THREE.Vector3().setFromSphericalCoords(30, Math.acos(2 * rnd(i) - 1), rnd(i + .5) * 6.283); st.set([v.x, v.y, v.z], i * 3) } const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(st, 3)); S.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x6fa8ff, size: .07, transparent: true, opacity: .7 })))
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 5, 5); const rim = new THREE.DirectionalLight(0x5aa0ff, 5); rim.position.set(5, 2, -4); S.add(key, rim); const cam = new THREE.PerspectiveCamera(32, 16 / 9, .1, 80)
-  return (R, t, w, h) => { const u = ss(0, 3.4, t), k = ss(3.9, 5.0, t); spin.rotation.y = -2.6 + 3.5 * (1 - Math.exp(-t * .62)) * 1.02 + .06 * t; bg.setDrawRange(0, Math.floor(N * ss(2.2, 3.9, t)) * 6); const d = 4.2 + 3.1 * u + 14.4 * k; cam.position.set(1.6 * (1 - u), 1.15 * (1 - u) + .1, d); cam.lookAt(0, .35 * (1 - u), 0); cam.setViewOffset(w, h, w * .279 * k, 0, w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); G.visible = t < 5.75; R.render(S, cam) }
+  return (R, now, w, h) => { const t = beat(now), u = ss(0, 3.4, t), k = ss(3.9, 5.0, t); spin.rotation.y = -2.6 + 3.5 * (1 - Math.exp(-t * .62)) * 1.02 + .06 * t; bg.setDrawRange(0, Math.floor(N * ss(2.2, 3.9, t)) * 6); const d = 4.2 + 3.1 * u + 14.4 * k; cam.position.set(1.6 * (1 - u), 1.15 * (1 - u) + .1, d); cam.lookAt(0, .35 * (1 - u), 0); cam.setViewOffset(w, h, w * .279 * k, 0, w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); G.visible = t < 5.75; R.render(S, cam) }
 }

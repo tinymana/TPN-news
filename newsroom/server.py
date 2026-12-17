@@ -1,7 +1,9 @@
 """TPN News on the streaming PC. Start it with START_NEWS.bat, then point OBS at http://127.0.0.1:8007/studio/?obs
 It answers only to this PC."""
 import datetime, http.server, json, mimetypes, os, re, sys, threading, time, urllib.parse
+import zoneinfo
 from zoneinfo import ZoneInfo
+zoneinfo.reset_tzpath([*zoneinfo.TZPATH, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tz")])          # Windows has no time zones of its own
 from . import gather, rundown, settings, traffic, voice, writer
 S = settings.load(); PORT = int(os.environ.get("TPN_NEWS_PORT", "8007")); ROOT = settings.ROOT; LOCK = threading.Lock()
 N = {"stories": [], "at": 0, "tried": 0, "problems": [], "history": [], "history_day": None, "quakes": []}; T = {}; SHOW = {"segments": [], "made": 0}; booth = None; CAMS = {}
@@ -102,7 +104,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         p = urllib.parse.unquote(urllib.parse.urlsplit(s.path).path); host = (s.headers.get("Host") or "").rsplit(":", 1)[0]
         if host not in ("127.0.0.1", "localhost"): return s.send(403, {"error": "this page only answers on this computer"})
         if p == "/": s.send_response(302); s.send_header("Location", "/studio/"); s.send_header("Content-Length", "0"); return s.end_headers()
-        if p == "/health": return s.send(200, {"ok": True, "show": "tpn-news", "stories": len(N["stories"]), "ready": len(SHOW["segments"]), "updated": N["at"], "voice": booth.state if booth else ""})
+        if p == "/health": return s.send(200, {"ok": True, "show": "tpn-news", "stories": len(N["stories"]), "ready": len(SHOW["segments"]), "updated": N["at"], "voice": booth.state if booth else "", "waiting": len(booth.q) if booth else 0, "writer": writer.STATE["writer"]})
         if p == "/api/show": return s.send(200, public())
         if m := re.fullmatch(r"/voice/([0-9a-f]{20})\.wav", p):
             try:

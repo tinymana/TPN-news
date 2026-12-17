@@ -1,5 +1,6 @@
 """The newscast's music and effects, made from scratch with math, so there is nothing to license.   python tools/sound.py
-   Swap in your own by replacing the files in studio/assets: theme.mp3 (8.6 s), traffic.mp3 (about 4 s), sting.mp3, whoosh.mp3"""
+   theme.mp3 came from ElevenLabs Music. This makes a spare one, theme-spare.mp3.
+   Swap in your own by replacing the files in studio/assets. The logo lands 7 seconds into the theme."""
 import os, subprocess, numpy as np, wave
 from scipy.signal import butter, sosfilt, fftconvolve
 SR = 44100; R = np.random.default_rng(4); A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'studio', 'assets')
@@ -45,7 +46,7 @@ def theme():
     M.put(3.5, cym(1.4, 1.2, True)); M.put(0, boom(.7)); H = 4.9
     M.put(H, boom(1.35)); M.put(H, timp(38, 1.3)); M.put(H, cym(3.4, 1.5)); M.put(H, brass((38, 50, 57, 62, 66, 69, 74), 2.9, 1.55, 1.7)); M.put(H, pad((38, 50, 57, 62, 66), 3.9, 1.6))
     for i, m in enumerate((74, 78, 81, 86)): M.put(H + .75 + i * .16, ping(m, .9), -.3 + .2 * i)
-    M.save('theme.mp3', .26, 2.4, 1.3)
+    M.save('theme-spare.mp3', .26, 2.4, 1.3)
 def traffic():
     M = Mix(4.4); q = 60 / 126
     for b in range(6): M.put(b * q, boom(.5) if b % 2 == 0 else snare(1.)); [M.put(b * q + j * q / 4, tick(.8 if j % 2 else 1.2), .3) for j in range(4)]

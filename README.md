@@ -14,7 +14,9 @@ Hugh Blue reads current world news with a source on every story. Dash the sock p
 
 ## Run it on the streaming PC
 
-In PowerShell:
+The [TPN Control Center](https://github.com/tinymana/tpn) installs this by itself, keeps it up to date from `files.json`, and starts it 12 minutes before it airs. Its OBS scene is called **News**.
+
+To run it without the Control Center, in PowerShell:
 
     irm https://raw.githubusercontent.com/tinymana/TPN-news/main/install.ps1 | iex
 
@@ -47,7 +49,7 @@ On GitHub: **Settings > Pages > Deploy from a branch > main, / (root)**. It appe
 
 ## Voices
 
-Put `anchor_ref.wav` and `dash_ref.wav` in `newsroom/voices/`. New lines pick up a new voice by themselves.
+`newsroom/voices/anchor_ref.wav` and `dash_ref.wav` set how Hugh and Dash sound. Both were designed in ElevenLabs. Swap a file, run `npm run build`, push, and the PC records everything again in the new voice.
 
 ## Change the show
 

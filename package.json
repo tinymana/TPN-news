@@ -4,7 +4,7 @@
   "type": "module",
   "description": "TPN News: a round-the-clock puppet newscast. The news is real. The anchor is felt.",
   "scripts": {
-    "build": "esbuild site/src/main.js --bundle --minify --format=esm --target=es2022 --outfile=site/site.js && esbuild studio/src/main.js --bundle --minify --format=esm --target=es2022 --outfile=studio/app.js",
+    "build": "esbuild site/src/main.js --bundle --minify --format=esm --target=es2022 --outfile=site/site.js && esbuild studio/src/main.js --bundle --minify --format=esm --target=es2022 --outfile=studio/app.js && python3 tools/manifest.py",
     "models": "node tools/pack_models.mjs",
     "places": "node tools/places.mjs",
     "test": "python3 -m unittest discover -s tests"

@@ -1,6 +1,6 @@
 // Everything drawn over the picture: headlines, map cards, ticker, captions, wipes.
 import { worldMap } from './maps.js'
-import { TITLE } from './title.js'
+import { beat } from './title.js'
 const $ = id => document.getElementById(id), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x) }, out3 = x => 1 - (1 - clamp(x)) ** 3
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), last = {}; const set = (id, html) => { if (last[id] !== html) { last[id] = html; $(id).innerHTML = html } }
 const CLOCKS = [['New York', 'America/New_York'], ['London', 'Europe/London'], ['Nairobi', 'Africa/Nairobi'], ['Delhi', 'Asia/Kolkata'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney'], ['Los Angeles', 'America/Los_Angeles'], ['São Paulo', 'America/Sao_Paulo']]
@@ -29,7 +29,7 @@ export function overlay(seg, t, c) { // c: {show, shot, now, captions, next}
   const age = (now / 1000 - show.updated) / 60; set('tag', show.live ? `AI-voiced puppets, real sources <em>Updated ${new Date(show.updated * 1000).toLocaleTimeString('en-US', { timeZone: show.zone, hour: 'numeric', minute: '2-digit' })} PT</em>`.replace(/ PT/, show.zone === 'America/Los_Angeles' ? ' PT' : '') : `Recorded newscast <em>${new Date(show.updated * 1000).toLocaleDateString('en-US', { timeZone: show.zone, month: 'long', day: 'numeric' })}</em>`)
   for (const id of ['strip', 'bug', 'tag']) $(id).style.opacity = title || shot.full === 'tcard' ? 0 : 1
   // titles and wipes
-  const lo = $('logo'), bars = out3((t - 4.85) / .8); lo.style.opacity = title && t > 4.85 ? 1 : 0; lo.style.clipPath = t < 5.6 ? `inset(0 ${74 - 74 * bars}% 0 ${26 * (1 - ss(5.3, 5.6, t))}%)` : 'none'; lo.style.transform = `translate(-50%,-50%) scale(${1 + .02 * Math.max(0, t - 5.75)})`
+  const lo = $('logo'), T0 = beat(t), bars = out3((T0 - 4.85) / .8); lo.style.opacity = title && T0 > 4.85 ? 1 : 0; lo.style.clipPath = T0 < 5.6 ? `inset(0 ${74 - 74 * bars}% 0 ${26 * (1 - ss(5.3, 5.6, T0))}%)` : 'none'; lo.style.transform = `translate(-50%,-50%) scale(${1 + .02 * Math.max(0, T0 - 5.75)})`
   const tc = shot.full === 'tcard'; $('tcard').hidden = !tc; if (tc) { const k = out3(t / .45); $('tcard').querySelector('img').style.transform = `translateX(${(1 - k) * -60}cqw) skewX(${(1 - k) * -16}deg) scale(${1 + .015 * t})`; $('tcard').style.setProperty('--x', t) }
   let wp = -1; if (title && t > seg.lead - .75) wp = (t - seg.lead + .75) / .8; else if (tc && t > seg.lead - .75) wp = (t - seg.lead + .75) / .8; else if (c.wipeIn && t < .42) wp = .5 + t / .84; else if (c.wipeOut && t > seg.dur - .42) wp = .5 - (seg.dur - t) / .84; $('wipe').hidden = wp < 0 || wp > 1; if (!$('wipe').hidden) $('wipe').style.setProperty('--w', wp)
 }
