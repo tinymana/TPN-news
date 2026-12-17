@@ -5,7 +5,7 @@
 "newsroom/places.py": "e876ba557cf80d991f1a3f7b2a63a131bf74944c",
 "newsroom/rundown.py": "bbd85bbc3e65317561bc2e2ee6db6627671cc319",
 "newsroom/server.py": "51511b81c107a550c0cdb673775e55d15b5bb5f1",
-"newsroom/settings.py": "ca003c481396b503aa7f1cc0ac8c36d5f03b241c",
+"newsroom/settings.py": "fb69350a54d9f16c00a4b32bb4ab4f31f10318f3",
 "newsroom/traffic.py": "c3587ec6d88f6f29c2a541fc23ba50866ac3ca8d",
 "newsroom/voice.py": "609ef1d46cc8df97b4d8c883ceb5fa401297ec11",
 "newsroom/voice_worker.py": "1a0e334b84ab5d9d47b8ca1b1d9db8dd7d64d271",

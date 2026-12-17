@@ -1,5 +1,5 @@
 """Everything you might want to change is in settings.json. This file only reads it."""
-import json, os
+import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = {
     "anchor": "Hugh Blue", "anchor_title": "TPN News Anchor",
@@ -27,7 +27,22 @@ def load():
                 k, _, v = line.strip().partition("=")
                 if k and not k.startswith("#") and v.strip(): os.environ.setdefault(k.strip(), v.strip().strip('"'))
     except OSError: pass
+    if os.environ.get("TPN_NO_SHARED_KEYS") != "1": shared()
     return s
+
+
+def shared():
+    """The Claude key already on this PC for REDACTED. A line for the key in this show's own .env always wins, even an empty one."""
+    name = "ANTHROPIC_API_KEY"; own = ""
+    try:
+        with open(os.path.join(ROOT, ".env"), encoding="utf-8-sig") as f: own = f.read()
+    except OSError: pass
+    if os.environ.get(name) or any(x.strip().startswith(name + "=") for x in own.splitlines()): return
+    for p in (os.path.join(os.path.expanduser("~"), "redacted", ".env"), "D:\\redacted\\.env"):
+        try:
+            with open(p, encoding="utf-8-sig", errors="replace") as f: v = next((x.split("=", 1)[1].strip().strip('"') for x in f if x.strip().startswith(name + "=")), "")
+        except OSError: continue
+        if re.fullmatch(r"[\w-]{20,300}", v): os.environ[name] = v; return
 
 
 HOME = os.environ.get("TPN_NEWS_HOME") or os.path.join(ROOT, "newsdata")
