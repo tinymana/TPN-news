@@ -5,11 +5,11 @@
 "newsroom/places.py": "e876ba557cf80d991f1a3f7b2a63a131bf74944c",
 "newsroom/rundown.py": "bbd85bbc3e65317561bc2e2ee6db6627671cc319",
 "newsroom/server.py": "51511b81c107a550c0cdb673775e55d15b5bb5f1",
-"newsroom/settings.py": "e7c54190d14743846631ca6728688ef8df540cac",
+"newsroom/settings.py": "ca003c481396b503aa7f1cc0ac8c36d5f03b241c",
 "newsroom/traffic.py": "c3587ec6d88f6f29c2a541fc23ba50866ac3ca8d",
 "newsroom/voice.py": "609ef1d46cc8df97b4d8c883ceb5fa401297ec11",
 "newsroom/voice_worker.py": "1a0e334b84ab5d9d47b8ca1b1d9db8dd7d64d271",
-"newsroom/writer.py": "18050ec62d7079b1cb847a9385529ca5496531f9",
+"newsroom/writer.py": "23b6342ee0b0f6177bbd74ef8ea67fe891484609",
 "newsroom/tz/UTC": "d0b8991654116e9395714102c41d858c1454b3bd",
 "newsroom/tz/America/Chicago": "0a037f985f6fa0b392c95c7afb247f16a3925a7e",
 "newsroom/tz/America/Denver": "faa7d6cf4178d032d8ba8a4d77eac0fd47f8a718",
@@ -53,5 +53,5 @@
 "studio/fonts/barlow-latin-700-normal.woff2": "25ba8a978a3a493ec9f835f7f2cdefe16b55b295",
 "studio/fonts/barlow-latin-ext-500-normal.woff2": "278f01dbfb7737a00b62ff030975ed73c54d593f",
 "studio/fonts/barlow-latin-ext-700-normal.woff2": "9a604c1650a0d230c1e32b80760d1c40fca6975c",
-"settings.json": "8e69bfd2148e04a9ce17e81213285616510aa485"
+"settings.json": "64d0516caa652f179c604fcf5aa2f4b69fabda0a"
 }

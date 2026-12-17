@@ -27,6 +27,17 @@ class News(unittest.TestCase):
         s.assertTrue(all(l["mood"] == "grave" for x in sh if x.get("story") in sad for l in x["lines"] if l.get("shot") != "wide"))
     def test_said_aloud(s):
         s.assertEqual(W.say("The £180 fee"), "The 180 pounds fee"); s.assertEqual(W.say("won 2–0"), "won 2 to 0"); s.assertEqual(W.say("$3.5 billion deal"), "3.5 billion dollars deal")
+    def test_claude_stays_cheap(s):
+        """A PC set up when the limit was $2 still gets the 25 cent one, and nothing is sent once it's spent."""
+        import tempfile
+        root, ask, spent = settings.ROOT, W.urllib.request.urlopen, W.spent
+        try:
+            settings.ROOT = tempfile.mkdtemp()
+            with open(os.path.join(settings.ROOT, "settings.json"), "w") as f: json.dump({"daily_usd": 2, "stories": 12}, f)
+            S = settings.load(); s.assertEqual((S["claude_daily_usd"], S["stories"], W.WRITER, W.CHECKER), (.25, 12, "claude-haiku-5-5", "claude-haiku-5-5"))
+            W.spent = lambda add=0.: .2499; W.urllib.request.urlopen = lambda *a, **k: s.fail("it asked Claude after the money ran out")
+            with s.assertRaises(W.Broke): W.ask(S, W.WRITER, "x", "y", {}, 6000)
+        finally: settings.ROOT, W.urllib.request.urlopen, W.spent = root, ask, spent
     def test_invented_facts_are_caught(s):
         src = "Four tankers hit mines in the Strait of Hormuz. Reported by: Al Jazeera"; s.assertEqual(W.facts_hold("Four tankers hit mines, Al Jazeera reports.", src), [])
         s.assertTrue(W.facts_hold("Nine tankers hit mines.", src)); s.assertTrue(W.facts_hold("Tankers hit mines, said Admiral Smith.", src))

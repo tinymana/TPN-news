@@ -45,7 +45,7 @@ On GitHub: **Settings > Pages > Deploy from a branch > main, / (root)**. It appe
 
 ## Two ways to write
 
-**Plain** costs nothing: Hugh reads the one-line report and says who reported it. **With a Claude key** in `.env` he gets fuller scripts in the show's own words. Code throws out any script with a number or name that isn't in its source, and a second model checks each one against its report. A script that fails is replaced by the plain one. `daily_usd` in `settings.json` is the most it can spend.
+**Plain** costs nothing: Hugh reads the one-line report and says who reported it. **With a Claude key** in `.env` he gets fuller scripts in the show's own words. Code throws out any script with a number or name that isn't in its source, and Claude checks each one against its report in a separate pass that only sees the two. A script that fails is replaced by the plain one. It uses Haiku, and `claude_daily_usd` in `settings.json` is the most it can spend in a day, 25 cents. After that Hugh reads the plain reports until midnight, and the news stays just as fresh. An older `daily_usd` setting is ignored.
 
 ## Voices
 

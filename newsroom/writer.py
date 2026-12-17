@@ -3,14 +3,14 @@
 Two ways to write the news:
   plain    free. The anchor reads the one-line report itself and says who reported it.
   Claude   with an API key. Fuller scripts in the show's own words. Every script is then checked twice: by code, which throws it out if it
-           holds a number or a name that isn't in the source, and by a second model that only sees the source and the script.
+           holds a number or a name that isn't in the source, and by a second pass that only sees the source and the script.
 A script that fails goes out in plain form instead. Nothing unsourced gets on air.
 
 The anchor is funny between stories, never inside a sad one."""
 import datetime, hashlib, json, os, random, re, time, urllib.error, urllib.request
 from . import gather, settings
 PRICE = {"claude-haiku-5-5": (.10, .50), "claude-sonnet-5-5": (2., 10.), "claude-opus-5-5": (4., 20.)}
-WRITER, CHECKER = os.environ.get("TPN_WRITER", "claude-sonnet-5-5"), os.environ.get("TPN_CHECKER", "claude-haiku-5-5")
+WRITER, CHECKER = os.environ.get("TPN_WRITER", "claude-haiku-5-5"), os.environ.get("TPN_CHECKER", "claude-haiku-5-5")
 pick = lambda xs, *k: xs[int(hashlib.sha1("|".join(map(str, k)).encode()).hexdigest(), 16) % len(xs)]
 
 # ------------------------------------------------------------ how things are said out loud
@@ -63,7 +63,7 @@ def spent(add=0.):
 
 def ask(S, model, system, text, schema, most):
     a, b = PRICE.get(model, (10., 50.)); worst = ((len(system) + len(text)) / 2.8 * a + most * b) / 1e6
-    if spent() + worst > S["daily_usd"]: raise Broke("Today's writing budget is used up, so the anchor reads the plain reports until tomorrow.")
+    if spent() + worst > S["claude_daily_usd"]: raise Broke("Today's writing budget is used up, so the anchor reads the plain reports until tomorrow.")
     body = {"model": model, "max_tokens": most, "system": system, "messages": [{"role": "user", "content": text}], "output_config": {"format": {"type": "json_schema", "schema": schema}}}
     r = urllib.request.Request("https://api.anthropic.com/v1/messages", json.dumps(body).encode(), {"content-type": "application/json", "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2026-10-21"})
     for n in range(3):

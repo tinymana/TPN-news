@@ -10,7 +10,7 @@ DEFAULT = {
     "settle_minutes": 30,                   # a story must have stood on its source page this long
     "hours": 40,                            # older news than this is dropped
     "writer": "auto",                       # auto: Claude when there's a key, otherwise plain. plain: never use Claude
-    "daily_usd": 2,
+    "claude_daily_usd": 0.25,               # the most Claude may cost in a day, in dollars. It replaces daily_usd, which is ignored now, so PCs set up earlier get the lower limit too
     "cities": ["la", "london", "hongkong"],
 }
 

@@ -10,7 +10,7 @@
   "settle_minutes": 30,
   "hours": 40,
   "writer": "auto",
-  "daily_usd": 2,
+  "claude_daily_usd": 0.25,
   "cities": [
     "la",
     "london",
