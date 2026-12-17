@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TPN News: on air</title><meta name="robots" content="noindex"><meta name="theme-color" content="#020716"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<main id="tv" aria-label="TPN News broadcast">
+  <canvas id="c"></canvas>
+  <div id="card"><canvas id="cardc" width="860" height="600"></canvas><b id="where"></b></div>
+  <div id="full" hidden><canvas id="fullc" width="1920" height="1080"></canvas><div id="fulltext"></div><b id="place"></b></div>
+  <div id="tcard" hidden><s></s><s></s><s></s><img src="assets/tpn_traffic.webp" alt=""></div>
+  <img id="logo" src="assets/tpn_news.webp" alt="">
+  <div id="tag"></div><img id="bug" src="assets/tpn_news.webp" alt="TPN News">
+  <div id="cap" aria-live="off"></div><div id="l3"></div>
+  <div id="strip"><b>Latest</b><div><p id="roll"></p></div><span id="clock"></span></div>
+  <div id="wipe" hidden><i></i><i></i><i></i></div>
+  <div id="load"><p>Warming up the studio</p></div>
+  <div id="ui"><button id="sound" type="button">Turn sound on</button><button id="cc" type="button" aria-pressed="true">Captions</button><button id="fs" type="button">Full screen</button></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

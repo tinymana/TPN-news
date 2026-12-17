@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TPN News: world news, read by a puppet</title>
+<meta name="description" content="Real world news with a source on every story, and Dash the sock puppet on traffic. Part of The Puppet Network.">
+<meta property="og:title" content="TPN News"><meta property="og:description" content="The news is real. The anchor is felt."><meta property="og:image" content="https://tinymana.github.io/TPN-news/site/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#030b24">
+<link rel="icon" href="site/img/icon.png"><link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<header><a href="./" class="logo"><img src="studio/assets/tpn_news.webp" width="1400" height="364" alt="TPN News"></a><nav><a href="#news">Stories</a><a href="#traffic">Traffic</a><a href="#how">How we report</a></nav><a class="watch" href="https://www.youtube.com/@watchtpn/live">Watch TPN live</a></header>
+<main>
+  <section id="lead" aria-live="polite"><canvas id="leadmap" aria-hidden="true"></canvas><div id="leadtext"><h1>Getting today’s stories</h1></div></section>
+  <section id="anchor"><picture><img src="site/img/hugh.webp" width="1600" height="900" alt="Hugh Blue, a blue felt puppet in a brown tweed jacket, at the TPN News desk"></picture><div><h2>The news is real. The anchor is felt.</h2><p>Hugh Blue reads the world’s top stories on The Puppet Network, with a source named for every one. Dash the sock puppet handles the roads.</p></div></section>
+  <section id="news"><div class="head"><h2>Around the world</h2><p id="stamp"></p></div><div id="secs" role="group" aria-label="Sections"></div><div id="stories"></div></section>
+  <section id="traffic"><div class="in"><img class="tl" src="studio/assets/tpn_traffic.webp" width="900" height="386" alt="TPN Traffic"><img class="dash" src="site/img/dash.webp" width="1200" height="675" alt="Dash, an orange sock puppet with a headset, in the traffic center"><div class="boardwrap"><canvas id="board" width="1600" height="960" role="img" aria-label="Map of London’s main roads with live reports marked"></canvas></div><ul id="reports"><li><b>Checking the roads</b></li></ul><p class="note">London reports are live here. On air, Dash also covers Los Angeles and Hong Kong. Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016.</p></div></section>
+  <section id="how"><h2>How we report</h2><dl><div><dt>Where stories come from</dt><dd>Volunteers around the world summarize each day’s events on Wikipedia’s <a href="https://en.wikipedia.org/wiki/Portal:Current_events">Current Events</a> page and link the report behind every line. A story without a source doesn’t run, and neither does one that was added in the last half hour.</dd></div><div><dt>What’s made by a computer</dt><dd>The anchors are puppets with AI voices, and software chooses the order and writes the links between stories. The stories aren’t jokes. The jokes happen between them.</dd></div><div><dt>When something is wrong</dt><dd>Follow the source link and trust it over us. Fixing the line on Wikipedia fixes it here, usually within the hour.</dd></div></dl></section>
+</main>
+<footer><p>A Tiny Mana Studios production for <a href="https://www.thepuppet.network">The Puppet Network</a>.</p><p>Story text from Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Map shapes from Natural Earth.</p></footer>
+<script type="module" src="site/site.js"></script>
+</body>
+</html>

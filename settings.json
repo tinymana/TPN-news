@@ -1,0 +1,19 @@
+{
+  "anchor": "Hugh Blue",
+  "anchor_title": "TPN News Anchor",
+  "dash": "Dash",
+  "dash_title": "TPN Traffic",
+  "zone": "America/Los_Angeles",
+  "news_minutes": 10,
+  "traffic_minutes": 5,
+  "stories": 24,
+  "settle_minutes": 30,
+  "hours": 40,
+  "writer": "auto",
+  "daily_usd": 2,
+  "cities": [
+    "la",
+    "london",
+    "hongkong"
+  ]
+}

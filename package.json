@@ -1,0 +1,26 @@
+{
+  "name": "tpn-news",
+  "private": true,
+  "type": "module",
+  "description": "TPN News: a round-the-clock puppet newscast. The news is real. The anchor is felt.",
+  "scripts": {
+    "build": "esbuild site/src/main.js --bundle --minify --format=esm --target=es2022 --outfile=site/site.js && esbuild studio/src/main.js --bundle --minify --format=esm --target=es2022 --outfile=studio/app.js",
+    "models": "node tools/pack_models.mjs",
+    "places": "node tools/places.mjs",
+    "test": "python3 -m unittest discover -s tests"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.2.5",
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "all-the-cities": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
+    "world-countries": "^5.1.0"
+  }
+}

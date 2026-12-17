@@ -1,0 +1,7 @@
+node_modules/
+newsdata/
+__pycache__/
+.venv/
+.env
+*.blend
+*.blend1
